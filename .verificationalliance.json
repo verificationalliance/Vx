@@ -1,0 +1,9 @@
+{"version": 1, "project": "formal/memory_model/lean",
+ "modules": ["VxMemoryModel"],
+ "claims": [
+  {"says": "A well-formed execution allowed by the Vx memory model that has no data race, only sequentially consistent atomics and no fences is sequentially consistent.", "theorem": "Vx.Execution.seqConsistent_of_raceFree", "about": "model"},
+  {"says": "Every well-formed sequentially consistent execution (no cycle of po, rf, co and fr) is consistent in the Vx memory model, so the model allows every interleaving.", "theorem": "Vx.Execution.consistent_of_seqConsistent", "about": "model"},
+  {"says": "If no well-formed SC execution of a program has a data race, every finite well-formed execution of it that the model allows, with only SC atomics and no fences, is sequentially consistent.", "theorem": "Vx.Program.drf_sc", "about": "model"},
+  {"says": "Every execution of the compiled code of a well-typed program in the typed task language has no data race, provided the claims of its unsafe code and unsafe impl items hold.", "theorem": "Vx.Typed.TProg.WellTyped.raceFree", "about": "model"},
+  {"says": "The accesses of each finite run of the CPU node model from its start form a finite, sequentially consistent execution of the program in which co orders the writes to each place.", "theorem": "Vx.Cpu.Reach.execs", "about": "model"}
+ ]}
